@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconoce tu Sentimiento</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <!-- Sección Hero -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Reconoce tu sentimiento el día de hoy</h1>
+            <div id="emoji-animation" class="emoji-container"></div>
+        </div>
+    </section>
+
+    <!-- Sección de Análisis -->
+    <section id="analysis" class="analysis-section">
+        <div class="analysis-content">
+            <h2>¿Cómo te sientes hoy?</h2>
+            <div class="upload-options">
+                <div class="upload-option">
+                    <button id="upload-btn" class="upload-button">
+                        📷 Subir Imagen
+                    </button>
+                </div>
+                <div class="upload-option">
+                    <button id="camera-btn" class="upload-button">
+                        📸 Usar Cámara
+                    </button>
+                </div>
+            </div>
+            
+            <input type="file" id="file-input" accept="image/*" style="display: none;">
+            <video id="camera-video" style="display: none;"></video>
+            <canvas id="capture-canvas" style="display: none;"></canvas>
+            
+            <div id="analysis-container" class="analysis-container" style="display: none;">
+                <div class="analysis-animation">
+                    <div class="spinner"></div>
+                    <p>Analizando tu emoción...</p>
+                </div>
+            </div>
+            
+            <div id="result-container" class="result-container" style="display: none;">
+                <div class="result-message">
+                    <h3>VIVE UN DÍA A LA VEZ, SÉ SIEMPRE FELIZ</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
